@@ -1,0 +1,134 @@
+{
+  "info": {
+    "_postman_id": "c464aa86-97a3-4f85-8e7c-4fdfec1857c9",
+    "name": "SFZ Agenda",
+    "description": "Requisições da API de agendamentos do SFZ Agenda.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar agendamento",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const dataHoraFutura = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 19);",
+              "pm.collectionVariables.set('dataHoraFutura', dataHoraFutura);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Agendamento criado', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const agendamento = pm.response.json();",
+              "    pm.collectionVariables.set('agendamentoId', agendamento.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomePaciente\": \"Maria Silva\",\n  \"especialidade\": \"Cardiologia\",\n  \"dataHora\": \"{{dataHoraFutura}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/agendamentos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "agendamentos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar agendamentos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/agendamentos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "agendamentos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Buscar agendamento por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/agendamentos/{{agendamentoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "agendamentos",
+            "{{agendamentoId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancelar agendamento",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/agendamentos/{{agendamentoId}}/cancelamento",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "agendamentos",
+            "{{agendamentoId}}",
+            "cancelamento"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "agendamentoId",
+      "value": ""
+    },
+    {
+      "key": "dataHoraFutura",
+      "value": ""
+    }
+  ]
+}
